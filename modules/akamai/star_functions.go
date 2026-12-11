@@ -94,7 +94,7 @@ func (m *module) ToStarDict(*scriptrt.Session, *slog.Logger) scriptrt.StarDict {
 			}
 			return v.Receipt, nil
 		}),
-		"list_support_tickets": scriptrt.MakeStarFn("Read one page of support tickets, open tickets first; use it to reconcile an uncertain ticket creation. Inspect page issues before concluding that a ticket does not exist.", pageParams, []scriptrt.Return{{Name: "page", Doc: "Tickets, pagination metadata, and rejected rows."}},
+		"list_support_tickets": scriptrt.MakeStarFn("Read one page of support tickets, open tickets first; use it to reconcile an uncertain ticket creation. Read every page and inspect the issues of each page before concluding that a ticket does not exist; complete describes row decoding on one page only.", pageParams, []scriptrt.Return{{Name: "page", Doc: "Tickets, pagination metadata, and rejected rows."}},
 			func(ctx workflow.Context, pageNumber, pageSize int64) (*TicketPage, error) {
 				v, err := m.execute(ctx, request{Action: "list_support_tickets", Page: pageNumber, PageSize: pageSize})
 				if err != nil {
